@@ -12,8 +12,9 @@ This project forecasts hourly energy demand for the AEP region using 17 years of
   (23,000–26,000 MW) as domain-valid weather peaks rather than noise
 - **Feature engineering** — lag features (`lag1`, `lag24`, `lag168`) and rolling statistics
   (24h and 168h mean/std) to encode recent consumption history
-- **Three models compared** — Linear Regression (baseline), Random Forest, and XGBoost;
-  XGBoost delivered the best R² with `lag1` and `rolling_mean_24` as top predictors
+- **Four models compared** — Linear Regression (baseline), Random Forest, XGBoost, and SARIMA;
+  SARIMA captures seasonal structure statistically while XGBoost leverages engineered lag features —
+  both approaches benchmarked against each other
 - **Models exported** to `.joblib` for deployment-ready inference
 
 ---
